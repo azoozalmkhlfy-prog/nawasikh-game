@@ -2,7 +2,7 @@
  * Service Worker لتخفيف الضغط على السيرفر وتسريع فتح اللعبة لعدد كبير من الزوار
  * يحفظ ملفات اللعبة فور أول زيارة ويعرضها بسرعة فورية مع تحديثها في الخلفية
  */
-const CACHE_NAME = "nawasikh-cache-v3";
+const CACHE_NAME = "nawasikh-cache-v4";
 const CORE_ASSETS = [
   "./",
   "./index.html",

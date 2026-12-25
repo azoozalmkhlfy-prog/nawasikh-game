@@ -157,7 +157,7 @@ body {
 }
 
 .brand-text strong {
-  font-size: 1.15rem;
+  font-size: clamp(0.95rem, 2.2vw, 1.12rem);
   font-weight: 900;
 }
 
