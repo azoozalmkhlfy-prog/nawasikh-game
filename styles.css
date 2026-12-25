@@ -200,6 +200,17 @@ body {
   box-shadow: 0 1px 0 rgba(158, 72, 18, 0.25);
 }
 
+.settings-btn {
+  border-color: var(--teal);
+  background: var(--teal-soft);
+  color: var(--teal-dark);
+  box-shadow: 0 3px 0 rgba(7, 94, 77, 0.22);
+}
+
+.settings-btn:hover {
+  background: #d1f2ea;
+}
+
 .icon-btn {
   width: 42px;
   height: 42px;
@@ -1254,8 +1265,150 @@ body {
   z-index: 120;
 }
 
+/* وضع الأداء الخفيف لتقليل استهلاك الجهاز */
+body.lite-mode .float-word {
+  animation: none !important;
+  display: none;
+}
+
+body.lite-mode *,
+body.lite-mode *::before,
+body.lite-mode *::after {
+  animation-duration: 0.01ms !important;
+  transition-duration: 0.05s !important;
+}
+
+/* نافذة الإعدادات وبطاقة مؤسس اللعبة */
+.settings-dialog {
+  max-width: 560px;
+}
+
+.founder-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 22px;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #fffdf4 0%, #fef5d4 100%);
+  border: 2.5px solid #e5b83b;
+  box-shadow: 0 6px 0 rgba(180, 130, 3, 0.22);
+  margin-bottom: 20px;
+}
+
+.founder-crown {
+  width: 54px;
+  height: 54px;
+  flex-shrink: 0;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 2px solid #eab308;
+  display: grid;
+  place-items: center;
+  font-size: 1.85rem;
+}
+
+.founder-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.founder-label {
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: #92400e;
+}
+
+.founder-name {
+  font-size: clamp(1.15rem, 2.8vw, 1.4rem);
+  font-weight: 900;
+  color: var(--ink);
+  line-height: 1.4;
+}
+
+.settings-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: var(--bg-sand);
+  border: 2px solid var(--border-warm);
+}
+
+.setting-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.setting-text strong {
+  font-size: 0.98rem;
+  font-weight: 900;
+  color: var(--ink);
+}
+
+.setting-text span {
+  font-size: 0.83rem;
+  color: var(--ink-soft);
+  line-height: 1.45;
+}
+
+.toggle-pill {
+  flex-shrink: 0;
+  min-width: 78px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 2px solid var(--border-warm);
+  background: #ffffff;
+  color: var(--ink-soft);
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 900;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.toggle-pill.active {
+  background: var(--teal);
+  border-color: var(--teal-dark);
+  color: #ffffff;
+}
+
+.server-status-row {
+  background: #f0fdf4;
+  border-color: #bbf7d0;
+}
+
+.server-ok-badge {
+  flex-shrink: 0;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #dcfce7;
+  border: 1.5px solid #22c55e;
+  color: #166534;
+  font-size: 0.82rem;
+  font-weight: 900;
+}
+
 /* التجاوب مع الجوال والأجهزة اللوحية */
 @media (max-width: 760px) {
+  .top-bar {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .setting-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
   .topic-grid,
   .level-grid,
   .compare-grid {

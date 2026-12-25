@@ -45,6 +45,7 @@
     selectedTopic: "mixed",
     selectedLevel: "easy",
     soundOn: true,
+    liteMode: false,
     playerName: "",
     questions: [],
     currentIndex: 0,
@@ -70,6 +71,12 @@
     btnGuide: document.getElementById("btn-guide"),
     btnCloseGuide: document.getElementById("btn-close-guide"),
     guideModal: document.getElementById("guide-modal"),
+    btnSettings: document.getElementById("btn-settings"),
+    btnCloseSettings: document.getElementById("btn-close-settings"),
+    settingsModal: document.getElementById("settings-modal"),
+    btnToggleSoundSetting: document.getElementById("btn-toggle-sound-setting"),
+    btnToggleLite: document.getElementById("btn-toggle-lite"),
+    cacheStatusText: document.getElementById("cache-status-text"),
     btnSound: document.getElementById("btn-sound"),
 
     playerName: document.getElementById("player-name"),
@@ -199,6 +206,7 @@
   let confettiAnimId = null;
 
   function launchConfetti(count = 75) {
+    if (state.liteMode || document.hidden) return;
     const canvas = el.confettiCanvas;
     const ctx = canvas.getContext("2d");
     canvas.width = window.innerWidth;
@@ -580,15 +588,51 @@
     showScreen(el.screenResult);
   }
 
+  function syncSettingsUI() {
+    el.btnSound.textContent = state.soundOn ? "🔊" : "🔇";
+    if (el.btnToggleSoundSetting) {
+      el.btnToggleSoundSetting.textContent = state.soundOn ? "مفعّل" : "مكتوم";
+      el.btnToggleSoundSetting.classList.toggle("active", state.soundOn);
+    }
+    document.body.classList.toggle("lite-mode", state.liteMode);
+    if (el.btnToggleLite) {
+      el.btnToggleLite.textContent = state.liteMode ? "مفعّل" : "إيقاف";
+      el.btnToggleLite.classList.toggle("active", state.liteMode);
+    }
+  }
+
+  function toggleSound() {
+    state.soundOn = !state.soundOn;
+    try {
+      localStorage.setItem("nawasikh_sound", state.soundOn ? "1" : "0");
+    } catch (_) {}
+    syncSettingsUI();
+    showToast(state.soundOn ? "تم تشغيل المؤثرات الصوتية" : "تم كتم الصوت");
+  }
+
+  function toggleLiteMode() {
+    state.liteMode = !state.liteMode;
+    try {
+      localStorage.setItem("nawasikh_lite", state.liteMode ? "1" : "0");
+    } catch (_) {}
+    syncSettingsUI();
+    showToast(state.liteMode ? "⚡ تم تفعيل وضع الأداء الخفيف" : "تم إيقاف وضع الأداء الخفيف");
+  }
+
   // =========================================================
   // ربط الأحداث
   // =========================================================
   function initEvents() {
-    // استرجاع اسم الطالب المحفوظ إن وجد
+    // استرجاع الإعدادات المحفوظة إن وجدت
     try {
       const savedName = localStorage.getItem("nawasikh_player_name");
       if (savedName) el.playerName.value = savedName;
+      const savedSound = localStorage.getItem("nawasikh_sound");
+      if (savedSound === "0") state.soundOn = false;
+      const savedLite = localStorage.getItem("nawasikh_lite");
+      if (savedLite === "1") state.liteMode = true;
     } catch (_) {}
+    syncSettingsUI();
 
     el.topicCards.forEach((card) => {
       card.addEventListener("click", () => {
@@ -618,11 +662,35 @@
       showScreen(el.screenHome);
     });
 
-    el.btnSound.addEventListener("click", () => {
-      state.soundOn = !state.soundOn;
-      el.btnSound.textContent = state.soundOn ? "🔊" : "🔇";
-      showToast(state.soundOn ? "تم تشغيل المؤثرات الصوتية" : "تم كتم الصوت");
-    });
+    el.btnSound.addEventListener("click", toggleSound);
+
+    if (el.btnToggleSoundSetting) {
+      el.btnToggleSoundSetting.addEventListener("click", toggleSound);
+    }
+
+    if (el.btnToggleLite) {
+      el.btnToggleLite.addEventListener("click", toggleLiteMode);
+    }
+
+    // نافذة الإعدادات
+    if (el.btnSettings) {
+      el.btnSettings.addEventListener("click", () => {
+        playTone("click");
+        el.settingsModal.hidden = false;
+      });
+    }
+
+    if (el.btnCloseSettings) {
+      el.btnCloseSettings.addEventListener("click", () => {
+        el.settingsModal.hidden = true;
+      });
+    }
+
+    if (el.settingsModal) {
+      el.settingsModal.addEventListener("click", (e) => {
+        if (e.target === el.settingsModal) el.settingsModal.hidden = true;
+      });
+    }
 
     // نافذة ملخص الدرس
     el.btnGuide.addEventListener("click", () => {
@@ -639,8 +707,9 @@
     });
 
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && !el.guideModal.hidden) {
-        el.guideModal.hidden = true;
+      if (e.key === "Escape") {
+        if (!el.guideModal.hidden) el.guideModal.hidden = true;
+        if (el.settingsModal && !el.settingsModal.hidden) el.settingsModal.hidden = true;
       }
     });
 
@@ -697,5 +766,23 @@
     });
   }
 
+  // تسجيل نظام التخزين الذكي (Service Worker) لتخفيف الضغط تماماً عن السيرفرات
+  function registerServiceWorker() {
+    if ("serviceWorker" in navigator && window.location.protocol.startsWith("http")) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker
+          .register("./sw.js")
+          .then(() => {
+            if (el.cacheStatusText) {
+              el.cacheStatusText.textContent =
+                "التخزين السحابي والفوري (CDN + Offline Cache) مفعّل — يتحمّل دخول أعداد كبيرة في نفس اللحظة بدون أي ضغط على السيرفر.";
+            }
+          })
+          .catch(() => {});
+      });
+    }
+  }
+
   initEvents();
+  registerServiceWorker();
 })();

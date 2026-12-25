@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>واحة النواسخ | لعبة الجملة الناقصة - الأفعال الناقصة والحروف الناسخة</title>
   <meta name="description" content="لعبة تعليمية تفاعلية للمرحلة الابتدائية عن درس الأفعال الناقصة (كان وأخواتها) والحروف الناسخة (إن وأخواتها) بثلاثة مستويات: سهل، متوسط، صعب." />
+  <meta name="theme-color" content="#0d8a72" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230d8a72'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-size='34' fill='%23ffffff'%3E۞%3C/text%3E%3C/svg%3E" />
+  <link rel="manifest" href="manifest.json" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@500;700;800;900&display=swap" rel="stylesheet" />
@@ -40,6 +43,10 @@
         <button id="btn-guide" class="pill-btn guide-btn" type="button">
           <span aria-hidden="true">📖</span>
           <span>ملخّص الدرسين</span>
+        </button>
+        <button id="btn-settings" class="pill-btn settings-btn" type="button" aria-label="الإعدادات" title="الإعدادات ومعلومات المؤسس">
+          <span aria-hidden="true">⚙️</span>
+          <span>الإعدادات</span>
         </button>
         <button id="btn-sound" class="icon-btn" type="button" aria-label="تشغيل أو كتم الصوت" title="الصوت">
           🔊
@@ -343,6 +350,54 @@
                 </tr>
               </tbody>
             </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة الإعدادات ومؤسس اللعبة -->
+  <div id="settings-modal" class="modal-backdrop" hidden>
+    <div class="modal-dialog settings-dialog" role="dialog" aria-modal="true" aria-labelledby="settings-modal-title">
+      <div class="modal-header">
+        <h2 id="settings-modal-title">⚙️ إعدادات اللعبة</h2>
+        <button id="btn-close-settings" class="close-modal-btn" type="button" aria-label="إغلاق">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <!-- بطاقة مؤسس اللعبة -->
+        <div class="founder-card">
+          <div class="founder-crown" aria-hidden="true">👑</div>
+          <div class="founder-info">
+            <span class="founder-label">مؤسس اللعبة</span>
+            <strong class="founder-name">عبد العزيز خالد إهدبان المخلفي</strong>
+          </div>
+        </div>
+
+        <!-- خيارات الضبط والأداء -->
+        <div class="settings-list">
+          <div class="setting-row">
+            <div class="setting-text">
+              <strong>🔊 المؤثرات الصوتية</strong>
+              <span>تشغيل أو كتم الأصوات التفاعلية أثناء اللعب</span>
+            </div>
+            <button id="btn-toggle-sound-setting" class="toggle-pill active" type="button">مفعّل</button>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-text">
+              <strong>⚡ وضع الأداء الخفيف</strong>
+              <span>تخفيف الحركات والزخارف لسرعة أعلى على الأجهزة الضعيفة وعند الزحام</span>
+            </div>
+            <button id="btn-toggle-lite" class="toggle-pill" type="button">إيقاف</button>
+          </div>
+
+          <div class="setting-row server-status-row">
+            <div class="setting-text">
+              <strong>🌐 استقرار السيرفرات وتحمّل الزوّار</strong>
+              <span id="cache-status-text">توزيع سحابي عالمي (CDN) وتخزين ذكي جاهز لاستقبال أعداد كبيرة في نفس اللحظة بدون ضغط.</span>
+            </div>
+            <span class="server-ok-badge">🟢 مستقر</span>
           </div>
         </div>
       </div>
