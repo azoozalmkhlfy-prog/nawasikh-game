@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>واحة النواسخ | لعبة الجملة الناقصة - الأفعال الناقصة والحروف الناسخة</title>
+  <meta name="description" content="لعبة تعليمية تفاعلية للمرحلة الابتدائية عن درس الأفعال الناقصة (كان وأخواتها) والحروف الناسخة (إن وأخواتها) بثلاثة مستويات: سهل، متوسط، صعب." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@500;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- خلفية زخرفية عربية لطيفة -->
+  <div class="bg-ornament" aria-hidden="true">
+    <span class="float-word w1">كَانَ</span>
+    <span class="float-word w2">إِنَّ</span>
+    <span class="float-word w3">أَصْبَحَ</span>
+    <span class="float-word w4">لَعَلَّ</span>
+    <span class="float-word w5">صَارَ</span>
+    <span class="float-word w6">كَأَنَّ</span>
+    <span class="float-word w7">لَيْسَ</span>
+    <span class="float-word w8">لَيْتَ</span>
+  </div>
+
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <div class="app-shell">
+    <!-- الشريط العلوي -->
+    <header class="top-bar">
+      <button id="btn-home" class="brand-btn" type="button" title="العودة للرئيسية">
+        <span class="brand-emblem">۞</span>
+        <span class="brand-text">
+          <strong>واحة النواسخ</strong>
+          <small>تحدّي الجملة الناقصة</small>
+        </span>
+      </button>
+
+      <div class="top-actions">
+        <button id="btn-guide" class="pill-btn guide-btn" type="button">
+          <span aria-hidden="true">📖</span>
+          <span>ملخّص الدرسين</span>
+        </button>
+        <button id="btn-sound" class="icon-btn" type="button" aria-label="تشغيل أو كتم الصوت" title="الصوت">
+          🔊
+        </button>
+      </div>
+    </header>
+
+    <!-- الشاشة الرئيسية -->
+    <main id="screen-home" class="screen active">
+      <section class="hero-card">
+        <div class="school-badge">✨ مشروع اللغة العربية • المرحلة الابتدائية ✨</div>
+        <h1 class="hero-title">أكمِلِ الجُملَةَ النَّاقِصَة!</h1>
+        <p class="hero-subtitle">
+          اختبِر مهارتك في <strong>الأفعال الناقصة (كان وأخواتها)</strong> و<strong>الحروف الناسخة (إنَّ وأخواتها)</strong>، واختر الكلمة المضبوطة بالشكل الصحيح لإكمال كل جملة.
+        </p>
+
+        <div class="name-box">
+          <label for="player-name">اسم البطل / البطلة:</label>
+          <input id="player-name" type="text" maxlength="28" placeholder="اكتب اسمك ليظهر في شهادة التفوّق (اختياري)" autocomplete="off" />
+        </div>
+      </section>
+
+      <!-- اختيار الدرس -->
+      <section class="selector-section">
+        <h2 class="section-heading">
+          <span class="step-num">١</span>
+          اختر الدرس
+        </h2>
+        <div class="topic-grid" role="radiogroup" aria-label="اختيار الدرس">
+          <button type="button" class="choice-card topic-card active" data-topic="mixed">
+            <div class="card-tag tag-gold">الأكثر حماسًا 🏆</div>
+            <div class="card-icon">🌟</div>
+            <h3>الدرسان معًا</h3>
+            <p>تحدٍّ شامل يجمع الأفعال الناقصة والحروف الناسخة في جولة واحدة</p>
+          </button>
+
+          <button type="button" class="choice-card topic-card" data-topic="verbs">
+            <div class="card-tag tag-teal">ترفع المبتدأ وتنصب الخبر</div>
+            <div class="card-icon">📘</div>
+            <h3>الأفعال الناقصة</h3>
+            <p>كان، أصبح، أضحى، ظلَّ، أمسى، بات، صار، ليس، ما زال</p>
+          </button>
+
+          <button type="button" class="choice-card topic-card" data-topic="letters">
+            <div class="card-tag tag-amber">تنصب المبتدأ وترفع الخبر</div>
+            <div class="card-icon">📙</div>
+            <h3>الحروف الناسخة (الناقصة)</h3>
+            <p>إنَّ، أنَّ، كأنَّ، لكنَّ، ليتَ، لعلَّ</p>
+          </button>
+        </div>
+      </section>
+
+      <!-- اختيار المستوى -->
+      <section class="selector-section">
+        <h2 class="section-heading">
+          <span class="step-num">٢</span>
+          اختر مستوى الصعوبة
+        </h2>
+        <div class="level-grid" role="radiogroup" aria-label="اختيار المستوى">
+          <button type="button" class="choice-card level-card level-easy active" data-level="easy">
+            <div class="level-header">
+              <span class="level-emoji">🌱</span>
+              <span class="level-pill easy-pill">سهل</span>
+            </div>
+            <h3>مستوى البداية</h3>
+            <p>جمل مفردة واضحة بالحركات الأصلية (الضمة والفتحة) بدون مؤقّت زمني.</p>
+          </button>
+
+          <button type="button" class="choice-card level-card level-medium" data-level="medium">
+            <div class="level-header">
+              <span class="level-emoji">⚡</span>
+              <span class="level-pill medium-pill">متوسط</span>
+            </div>
+            <h3>مستوى التمكّن</h3>
+            <p>يشمل المثنّى وجمع المؤنث السالم وجمع التكسير مع مؤقّت مريح (٣٥ ثانية).</p>
+          </button>
+
+          <button type="button" class="choice-card level-card level-hard" data-level="hard">
+            <div class="level-header">
+              <span class="level-emoji">🔥</span>
+              <span class="level-pill hard-pill">صعب</span>
+            </div>
+            <h3>مستوى الأبطال</h3>
+            <p>يشمل جمع المذكر السالم والأسماء الخمسة وخدع الإعراب مع نقاط مضاعفة!</p>
+          </button>
+        </div>
+      </section>
+
+      <div class="start-wrap">
+        <button id="btn-start" class="cta-start-btn" type="button">
+          <span>ابدأ اللعب الآن</span>
+          <span class="cta-arrow">🚀</span>
+        </button>
+      </div>
+    </main>
+
+    <!-- شاشة اللعب -->
+    <section id="screen-game" class="screen" aria-live="polite">
+      <div class="hud">
+        <button id="btn-quit" class="quit-btn" type="button" title="إنهاء الجولة والعودة">
+          ↩ القائمة
+        </button>
+
+        <div id="hud-badge" class="hud-topic-badge">الدرسان معًا • سهل</div>
+
+        <div class="hud-stats">
+          <div class="stat-chip hearts-chip" id="hud-hearts" title="المحاولات المتبقية">❤️❤️❤️</div>
+          <div class="stat-chip timer-chip" id="hud-timer-wrap" hidden title="الوقت المتبقي">
+            ⏱️ <span id="hud-timer">35</span>ث
+          </div>
+          <div class="stat-chip streak-chip" id="hud-streak" title="سلسلة الإجابات الصحيحة">🔥 0</div>
+          <div class="stat-chip score-chip" id="hud-score" title="مجموع النقاط">⭐ 0</div>
+        </div>
+      </div>
+
+      <!-- شريط التقدم -->
+      <div class="progress-row">
+        <div class="progress-label">
+          الجملة <strong id="q-current">1</strong> من <strong id="q-total">8</strong>
+        </div>
+        <div class="progress-track">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <!-- لوحة الجملة الناقصة -->
+      <article class="sentence-board" id="sentence-board">
+        <div class="board-top">
+          <span id="q-category-chip" class="category-chip">الأفعال الناقصة</span>
+          <button id="btn-hint" class="hint-btn" type="button">💡 تلميح القاعدة</button>
+        </div>
+
+        <p class="q-instruction" id="q-instruction">اختر الكلمة المناسبة لإكمال الفراغ في الجملة:</p>
+
+        <div id="sentence-display" class="sentence-display">
+          <!-- تُرسم الجملة هنا ديناميكياً -->
+        </div>
+
+        <div id="hint-box" class="hint-box" hidden></div>
+      </article>
+
+      <!-- خيارات الإجابة -->
+      <div id="options-grid" class="options-grid" role="group" aria-label="خيارات إكمال الجملة">
+        <!-- أزرار الكلمات -->
+      </div>
+
+      <!-- صندوق التغذية الراجعة والشرح الإعرابي -->
+      <div id="feedback-box" class="feedback-box" hidden>
+        <div class="feedback-content">
+          <div id="feedback-title" class="feedback-title"></div>
+          <p id="feedback-explain" class="feedback-explain"></p>
+        </div>
+        <button id="btn-next" class="next-btn" type="button">الجملة التالية ⬅</button>
+      </div>
+    </section>
+
+    <!-- شاشة النتيجة والشهادة -->
+    <section id="screen-result" class="screen">
+      <div class="result-card" id="certificate-card">
+        <div class="cert-ribbon">شهادة إنجاز في قواعد اللغة العربية</div>
+        <div id="res-stars" class="res-stars">⭐⭐⭐</div>
+        <h2 id="res-title" class="res-title">أحسنت يا بطل النواسخ!</h2>
+        <p id="res-subtitle" class="res-subtitle">أداء رائع ومميّز في إكمال الجمل الناقصة</p>
+
+        <div class="cert-player-banner">
+          <span>الطالب / الطالبة:</span>
+          <strong id="res-player">بطل اللغة العربية</strong>
+        </div>
+
+        <div id="res-meta" class="res-meta">الدرسان معًا • المستوى السهل</div>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <span class="stat-val" id="res-score">0</span>
+            <span class="stat-lbl">مجموع النقاط</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-val" id="res-correct">0 / 8</span>
+            <span class="stat-lbl">الإجابات الصحيحة</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-val" id="res-accuracy">100%</span>
+            <span class="stat-lbl">نسبة الإتقان</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-val" id="res-best-streak">0 🔥</span>
+            <span class="stat-lbl">أطول سلسلة</span>
+          </div>
+        </div>
+
+        <div class="result-actions">
+          <button id="btn-replay" class="action-btn primary-action" type="button">🔄 جولة جديدة</button>
+          <button id="btn-next-level" class="action-btn accent-action" type="button">⬆️ المستوى التالي</button>
+          <button id="btn-share" class="action-btn outline-action" type="button">🔗 نسخ رابط اللعبة</button>
+          <button id="btn-back-home" class="action-btn ghost-action" type="button">🏠 تغيير الدرس أو المستوى</button>
+        </div>
+
+        <div class="review-wrap">
+          <button id="btn-toggle-review" class="review-toggle-btn" type="button">
+            📋 استعراض الجمل والإعراب (0)
+          </button>
+          <div id="review-list" class="review-list" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="app-footer">
+      مشروع مدرسي تفاعلي • درس الأفعال الناقصة (كان وأخواتها) والحروف الناسخة (إنَّ وأخواتها)
+    </footer>
+  </div>
+
+  <!-- نافذة ملخص الدرسين وعلامات الإعراب -->
+  <div id="guide-modal" class="modal-backdrop" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="guide-modal-title">
+      <div class="modal-header">
+        <h2 id="guide-modal-title">📖 الدليل السريع: الأفعال الناقصة والحروف الناسخة</h2>
+        <button id="btn-close-guide" class="close-modal-btn" type="button" aria-label="إغلاق">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="compare-grid">
+          <div class="rule-panel verbs-panel">
+            <div class="rule-badge">📘 أولًا: الأفعال الناقصة (كان وأخواتها)</div>
+            <p class="rule-formula">
+              تدخل على الجملة الاسمية:<br />
+              <strong>ترفع المبتدأ</strong> (ويُسمّى اسمها) + <strong>تنصب الخبر</strong> (ويُسمّى خبرها)
+            </p>
+            <div class="example-pill">
+              مثال: <span>كَانَ الجَوُّ مُعْتَدِلًا</span>
+            </div>
+            <ul class="members-list">
+              <li><strong>كَانَ:</strong> اتّصاف المبتدأ بالخبر في الماضي</li>
+              <li><strong>أَصْبَحَ / أَضْحَى / ظَلَّ / أَمْسَى / بَاتَ:</strong> الصباح، الضحى، النهار، المساء، الليل</li>
+              <li><strong>صَارَ:</strong> تفيد التحوّل (صَارَ المَاءُ ثَلْجًا)</li>
+              <li><strong>لَيْسَ:</strong> تفيد النفي (لَيْسَ الكَذِبُ نَافِعًا)</li>
+              <li><strong>مَا زَالَ:</strong> تفيد الاستمرار</li>
+            </ul>
+          </div>
+
+          <div class="rule-panel letters-panel">
+            <div class="rule-badge">📙 ثانيًا: الحروف الناسخة (إنَّ وأخواتها)</div>
+            <p class="rule-formula">
+              تدخل على الجملة الاسمية (عكس كان!):<br />
+              <strong>تنصب المبتدأ</strong> (ويُسمّى اسمها) + <strong>ترفع الخبر</strong> (ويُسمّى خبرها)
+            </p>
+            <div class="example-pill">
+              مثال: <span>إِنَّ العِلْمَ نُورٌ</span>
+            </div>
+            <ul class="members-list">
+              <li><strong>إِنَّ / أَنَّ:</strong> تفيدان التوكيد (إِنَّ في أول الجملة، وأَنَّ في وسطها)</li>
+              <li><strong>كَأَنَّ:</strong> تفيد التشبيه (كَأَنَّ الجُنْدِيَّ أَسَدٌ)</li>
+              <li><strong>لَكِنَّ:</strong> تفيد الاستدراك وتأتي وسط الكلام</li>
+              <li><strong>لَيْتَ:</strong> تفيد التمنّي</li>
+              <li><strong>لَعَلَّ:</strong> تفيد الترجّي</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="irab-table-card">
+          <h3>🎯 جدول علامات الرفع والنصب حسب المستوى</h3>
+          <div class="table-scroll">
+            <table class="irab-table">
+              <thead>
+                <tr>
+                  <th>نوع الاسم</th>
+                  <th>علامة الرفع</th>
+                  <th>علامة النصب</th>
+                  <th>مثال</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>المفرد وجمع التكسير</strong> (سهل)</td>
+                  <td>الضمّة (ـُ / ـٌ)</td>
+                  <td>الفتحة (ـَ / ـً)</td>
+                  <td class="amiri-cell">الطَّالِبُ / الطَّالِبَ</td>
+                </tr>
+                <tr>
+                  <td><strong>المثنّى</strong> (متوسط)</td>
+                  <td>الألف (ـَانِ)</td>
+                  <td>الياء (ـَيْنِ)</td>
+                  <td class="amiri-cell">الطَّالِبَانِ / الطَّالِبَيْنِ</td>
+                </tr>
+                <tr>
+                  <td><strong>جمع المؤنث السالم</strong> (متوسط)</td>
+                  <td>الضمّة (ـَاتٌ)</td>
+                  <td><strong>الكسرة</strong> نيابة عن الفتحة (ـَاتٍ)</td>
+                  <td class="amiri-cell">المُعَلِّمَاتُ / المُعَلِّمَاتِ</td>
+                </tr>
+                <tr>
+                  <td><strong>جمع المذكر السالم</strong> (صعب)</td>
+                  <td>الواو (ـُونَ)</td>
+                  <td>الياء (ـِينَ)</td>
+                  <td class="amiri-cell">المُهَنْدِسُونَ / المُهَنْدِسِينَ</td>
+                </tr>
+                <tr>
+                  <td><strong>الأسماء الخمسة</strong> (صعب)</td>
+                  <td>الواو (أَبُوكَ / ذُو)</td>
+                  <td>الألف (أَبَاكَ / ذَا)</td>
+                  <td class="amiri-cell">أَخُوكَ / أَخَاكَ</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
